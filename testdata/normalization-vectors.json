@@ -1,0 +1,107 @@
+{
+  "comment": "Normalization test vectors for institutions.bin key construction (docs/SPEC.md §6.3-§6.4). Ports must reproduce STREET and key exactly before shipping.",
+  "generator": "github.com/PortobelloAuth/go-projectusat v0.1.0-alpha.4 WithMatchingNormalization",
+  "algorithm": "key = FNV-1a 64 (offset 0xcbf29ce484222325, prime 0x100000001b3) of STREET|ZIP5, decimal string",
+  "vectors": [
+    {
+      "input": "123 Main St, Springdale, UT 84767",
+      "line": "123 Main St",
+      "city": "Springdale",
+      "state": "UT",
+      "zip": "84767",
+      "street": "123 MAIN ST",
+      "zip5": "84767",
+      "key": "8800784921379997385"
+    },
+    {
+      "input": "123 Main Street, Springdale, UT 84767",
+      "line": "123 Main Street",
+      "city": "Springdale",
+      "state": "UT",
+      "zip": "84767",
+      "street": "123 MAIN ST",
+      "zip5": "84767",
+      "key": "8800784921379997385"
+    },
+    {
+      "input": "456 Oak Avenue, Denver, CO 80202",
+      "line": "456 Oak Avenue",
+      "city": "Denver",
+      "state": "CO",
+      "zip": "80202",
+      "street": "456 OAK AVE",
+      "zip5": "80202",
+      "key": "4038627829888382051"
+    },
+    {
+      "input": "789 Elm St, New York, NY 10001",
+      "line": "789 Elm St",
+      "city": "New York",
+      "state": "NY",
+      "zip": "10001",
+      "street": "789 ELM ST",
+      "zip5": "10001",
+      "key": "13671150194901076500"
+    },
+    {
+      "input": "1600 Pennsylvania Ave NW, Washington, DC 20500",
+      "line": "1600 Pennsylvania Ave NW",
+      "city": "Washington",
+      "state": "DC",
+      "zip": "20500",
+      "street": "1600 PENNSYLVANIA AVE NW",
+      "zip5": "20500",
+      "key": "14046600162522280022"
+    },
+    {
+      "input": "222 Second St NE Ste 300, Bismarck, ND 58501",
+      "line": "222 Second St NE Ste 300",
+      "city": "Bismarck",
+      "state": "ND",
+      "zip": "58501",
+      "street": "222 SECOND ST NE # 300",
+      "zip5": "58501",
+      "key": "12305959923930360736"
+    },
+    {
+      "input": "100 Prison Rd, Lewisburg, PA 17837",
+      "line": "100 Prison Rd",
+      "city": "Lewisburg",
+      "state": "PA",
+      "zip": "17837",
+      "street": "100 PRISON RD",
+      "zip5": "17837",
+      "key": "9900082696321870421"
+    },
+    {
+      "input": "3500 Western Ave, Seattle, WA 98122",
+      "line": "3500 Western Ave",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98122",
+      "street": "3500 WESTERN AVE",
+      "zip5": "98122",
+      "key": "3995779131524058961"
+    },
+    {
+      "input": "8 Rice Landing Rd, San Luis Obispo, CA 93401",
+      "line": "8 Rice Landing Rd",
+      "city": "San Luis Obispo",
+      "state": "CA",
+      "zip": "93401",
+      "street": "8 RICE LANDING RD",
+      "zip5": "93401",
+      "key": "13520613566189415636"
+    },
+    {
+      "input": "123 Main St, Springdale, UT 84767-1234",
+      "line": "123 Main St",
+      "city": "Springdale",
+      "state": "UT",
+      "zip": "84767-1234",
+      "street": "123 MAIN ST",
+      "zip5": "84767",
+      "key": "8800784921379997385"
+    }
+  ]
+}

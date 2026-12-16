@@ -1,0 +1,636 @@
+# Canonical source registry + licensing/outreach tracker (docs/SPEC.md §4, §8).
+#
+# Owned by poetic-systems until handoff. Gating: `default_enabled` is derived from
+# `license_status` — true for `licensed` and `attribution-only`, false otherwise
+# (§3.2). Consumers may override/extend locally (§4.4) without forking this file.
+# Attribution is always carried in output regardless of tier (§3.2 rule 3).
+#
+# `default_enabled` reflects licensing, not collector implementation. Collectors
+# land phase by phase (§10); cmd/collect skips enabled sources whose collector is
+# not yet implemented, and NOTICE lists only sources that actually contributed.
+schema_version: 1
+
+sources:
+  # ── Tier 1 — federal / public domain (no attribution required; citations courtesy) ──
+  - id: hifld-prison-boundaries
+    name: "HIFLD Prison Boundaries"
+    jurisdiction: federal
+    jurisdiction_code: null
+    publisher: "DHS Homeland Infrastructure Foundation-Level Data (HIFLD)"
+    kind: boundary
+    institution_types_covered: [correctional]
+    license_status: licensed
+    tier: 1
+    default_enabled: true
+    attribution:
+      required: false
+      credit: ""
+      citation: "HIFLD Prison Boundaries, US Gov Works / public access (courtesy)."
+      license_text_ref: ""
+    outreach:
+      status: not-required
+      agency: ""
+      contact: ""
+      last_contact_date: ""
+      ask: ""
+      terms_received: ""
+      notes: "US Gov Works / public access; no ask needed."
+
+  - id: cms-care-compare-pos
+    name: "CMS Care Compare (nursing homes, hospitals, hospice) + Provider of Services"
+    jurisdiction: federal
+    jurisdiction_code: null
+    publisher: "Centers for Medicare & Medicaid Services"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital, hospice, long_term_hospital]
+    license_status: licensed
+    tier: 1
+    default_enabled: true
+    attribution:
+      required: false
+      credit: ""
+      citation: "CMS Care Compare / Provider of Services; federal public domain, 17 U.S.C. §105 (courtesy)."
+      license_text_ref: ""
+    outreach:
+      status: not-required
+      agency: ""
+      contact: ""
+      last_contact_date: ""
+      ask: ""
+      terms_received: ""
+      notes: "Federal PD by rule (17 U.S.C. §105); no ask needed."
+
+  - id: nces-ipeds
+    name: "NCES IPEDS"
+    jurisdiction: federal
+    jurisdiction_code: null
+    publisher: "U.S. Dept of Education, Institute of Education Sciences (NCES)"
+    kind: dataset
+    institution_types_covered: [higher_education_campus]
+    license_status: licensed
+    tier: 1
+    default_enabled: true
+    attribution:
+      required: false
+      credit: ""
+      citation: "Integrated Postsecondary Education Data System (IPEDS), U.S. Dept of Education, Institute of Education Sciences."
+      license_text_ref: ""
+    outreach:
+      status: not-required
+      agency: ""
+      contact: ""
+      last_contact_date: ""
+      ask: ""
+      terms_received: ""
+      notes: "Federal PD by rule; cite IES as courtesy; no ask needed."
+
+  - id: bop-locations
+    name: "Federal Bureau of Prisons facility locations"
+    jurisdiction: federal
+    jurisdiction_code: null
+    publisher: "Federal Bureau of Prisons (BOP), U.S. Dept of Justice"
+    kind: registry
+    institution_types_covered: [federal_correctional]
+    license_status: licensed
+    tier: 1
+    default_enabled: true
+    attribution:
+      required: false
+      credit: ""
+      citation: "Federal Bureau of Prisons facility locations; federal PD by rule (courtesy)."
+      license_text_ref: ""
+    outreach:
+      status: not-required
+      agency: ""
+      contact: ""
+      last_contact_date: ""
+      ask: ""
+      terms_received: ""
+      notes: "Federal PD by rule; no ask needed."
+
+  # ── Tier 1 — open states (no attribution) ──────────────────────────────────────
+  - id: co-cdphe-health-facilities
+    name: "Colorado CDPHE Health Facilities"
+    jurisdiction: state
+    jurisdiction_code: CO
+    publisher: "Colorado Department of Public Health & Environment"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital, assisted_living]
+    license_status: licensed
+    tier: 1
+    default_enabled: true
+    attribution:
+      required: false
+      credit: ""
+      citation: ""
+      license_text_ref: ""
+    outreach:
+      status: not-required
+      agency: ""
+      contact: ""
+      last_contact_date: ""
+      ask: ""
+      terms_received: ""
+      notes: "\"No restrictions and legal prerequisites\" per CO terms; no ask needed."
+
+  - id: ny-facilities
+    name: "New York state facility registry (OPEN-NY)"
+    jurisdiction: state
+    jurisdiction_code: NY
+    publisher: "State of New York"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: licensed
+    tier: 1
+    default_enabled: true
+    attribution:
+      required: false
+      credit: ""
+      citation: ""
+      license_text_ref: ""
+    outreach:
+      status: not-required
+      agency: ""
+      contact: ""
+      last_contact_date: ""
+      ask: ""
+      terms_received: ""
+      notes: "OPEN-NY terms; free download/use; no ask needed."
+
+  - id: pa-facilities
+    name: "Pennsylvania state facility registry"
+    jurisdiction: state
+    jurisdiction_code: PA
+    publisher: "Commonwealth of Pennsylvania"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: licensed
+    tier: 1
+    default_enabled: true
+    attribution:
+      required: false
+      credit: ""
+      citation: ""
+      license_text_ref: ""
+    outreach:
+      status: not-required
+      agency: ""
+      contact: ""
+      last_contact_date: ""
+      ask: ""
+      terms_received: ""
+      notes: "Public Domain US Government (USGOV_WORKS); no ask needed."
+
+  - id: ca-cdss-community-care-licensing
+    name: "California CDSS Community Care Licensing"
+    jurisdiction: state
+    jurisdiction_code: CA
+    publisher: "California Dept of Social Services, Community Care Licensing"
+    kind: registry
+    institution_types_covered: [assisted_living, nursing_home]
+    license_status: licensed
+    tier: 1
+    default_enabled: true
+    attribution:
+      required: false
+      credit: ""
+      citation: ""
+      license_text_ref: ""
+    outreach:
+      status: not-required
+      agency: ""
+      contact: ""
+      last_contact_date: ""
+      ask: ""
+      terms_received: ""
+      notes: "Public domain per CDSS conditions-of-use; no ask needed."
+
+  - id: nj-facilities
+    name: "New Jersey state facility registry"
+    jurisdiction: state
+    jurisdiction_code: NJ
+    publisher: "State of New Jersey"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: licensed
+    tier: 1
+    default_enabled: true
+    attribution:
+      required: false
+      credit: ""
+      citation: ""
+      license_text_ref: ""
+    outreach:
+      status: not-required
+      agency: ""
+      contact: ""
+      last_contact_date: ""
+      ask: ""
+      terms_received: ""
+      notes: "State legal page; free copy/distribute; no ask needed."
+
+  # ── Tier 1 — attribution-only (default ON, credit carried automatically) ───────
+  - id: overture-maps-places
+    name: "Overture Maps Places"
+    jurisdiction: national
+    jurisdiction_code: null
+    publisher: "Overture Maps Foundation (Meta, Microsoft, PinMeTo, Krick, RenderSEO, DAC, BrightQuery)"
+    kind: places
+    institution_types_covered: [correctional, assisted_living, senior_living, shelter, halfway_house]
+    license_status: attribution-only
+    tier: 1
+    default_enabled: true
+    attribution:
+      required: true
+      credit: "Contains Overture Maps Places data under CDLA Permissive 2.0 (Meta, Microsoft, PinMeTo, Krick, RenderSEO, DAC, BrightQuery); includes Foursquare (Apache-2.0) and AllThePlaces (CC0) data."
+      citation: ""
+      license_text_ref: licenses/CDLA-Permissive-2.0.txt
+    outreach:
+      status: not-required
+      agency: ""
+      contact: ""
+      last_contact_date: ""
+      ask: ""
+      terms_received: ""
+      notes: "CDLA Permissive 2.0 — comply and credit; no ask needed."
+
+  - id: utah-ugrc-facilities
+    name: "Utah Department of Health — facility registry (via UGRC)"
+    jurisdiction: state
+    jurisdiction_code: UT
+    publisher: "Utah Geospatial Resource Center / State Dept of Health"
+    kind: registry
+    institution_types_covered: [nursing_home, assisted_living, correctional]
+    license_status: attribution-only
+    tier: 1
+    default_enabled: true
+    attribution:
+      required: true
+      credit: "Data courtesy of the Utah Geospatial Resource Center (UGRC), CC BY 4.0. Changes noted."
+      citation: ""
+      license_text_ref: licenses/CC-BY-4.0.txt
+    outreach:
+      status: not-required
+      agency: ""
+      contact: ""
+      last_contact_date: ""
+      ask: ""
+      terms_received: ""
+      notes: "CC BY 4.0 — comply and credit; no ask needed."
+
+  - id: tennessee-facilities
+    name: "Tennessee state facility registry"
+    jurisdiction: state
+    jurisdiction_code: TN
+    publisher: "State of Tennessee (tn.gov)"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: attribution-only
+    tier: 1
+    default_enabled: false # DEFERRED — held out of the initial build; see outreach.notes (§12.1)
+    attribution:
+      required: true
+      credit: "Data courtesy of the originating Tennessee agency (tn.gov). No implied endorsement; presented non-misleadingly."
+      citation: ""
+      license_text_ref: ""
+    outreach:
+      status: queued
+      agency: "State of Tennessee"
+      contact: ""
+      last_contact_date: ""
+      ask: "Confirm credit + non-misleading presentation satisfies redistribution for a hashed derivative."
+      terms_received: ""
+      notes: "DEFERRED to a separate PR (§12.1). b.well listed TN under Conditional; our read is credit + non-misleading is compatible with hashed derivation. Tier/inclusion settled in that PR — not part of the initial default build."
+
+  # ── Tier 2 — opt-in (public record, no explicit redistribution grant) ──────────
+  # Default OFF. Enabled only when the building org confirms redistribution rights
+  # for derived/hashed forms (§8.3). Coverage refined as each collector lands.
+  - id: az-facilities
+    name: "Arizona state facility registry"
+    jurisdiction: state
+    jurisdiction_code: AZ
+    publisher: "State of Arizona"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of Arizona", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: fl-facilities
+    name: "Florida state facility registry"
+    jurisdiction: state
+    jurisdiction_code: FL
+    publisher: "State of Florida"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of Florida", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: ga-facilities
+    name: "Georgia state facility registry"
+    jurisdiction: state
+    jurisdiction_code: GA
+    publisher: "State of Georgia"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of Georgia", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: ia-facilities
+    name: "Iowa state facility registry"
+    jurisdiction: state
+    jurisdiction_code: IA
+    publisher: "State of Iowa"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of Iowa", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: ma-facilities
+    name: "Massachusetts state facility registry"
+    jurisdiction: state
+    jurisdiction_code: MA
+    publisher: "Commonwealth of Massachusetts"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "Commonwealth of Massachusetts", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: md-facilities
+    name: "Maryland state facility registry"
+    jurisdiction: state
+    jurisdiction_code: MD
+    publisher: "State of Maryland"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of Maryland", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: mn-facilities
+    name: "Minnesota state facility registry"
+    jurisdiction: state
+    jurisdiction_code: MN
+    publisher: "State of Minnesota"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of Minnesota", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: mo-facilities
+    name: "Missouri state facility registry"
+    jurisdiction: state
+    jurisdiction_code: MO
+    publisher: "State of Missouri"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of Missouri", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: nv-facilities
+    name: "Nevada state facility registry"
+    jurisdiction: state
+    jurisdiction_code: NV
+    publisher: "State of Nevada"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of Nevada", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: ok-facilities
+    name: "Oklahoma state facility registry"
+    jurisdiction: state
+    jurisdiction_code: OK
+    publisher: "State of Oklahoma"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of Oklahoma", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: or-facilities
+    name: "Oregon state facility registry"
+    jurisdiction: state
+    jurisdiction_code: OR
+    publisher: "State of Oregon"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of Oregon", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: sc-facilities
+    name: "South Carolina state facility registry"
+    jurisdiction: state
+    jurisdiction_code: SC
+    publisher: "State of South Carolina"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of South Carolina", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: ne-facilities
+    name: "Nebraska state facility registry"
+    jurisdiction: state
+    jurisdiction_code: NE
+    publisher: "State of Nebraska"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of Nebraska", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: la-facilities
+    name: "Louisiana state facility registry"
+    jurisdiction: state
+    jurisdiction_code: LA
+    publisher: "State of Louisiana"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of Louisiana", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: wi-facilities
+    name: "Wisconsin state facility registry"
+    jurisdiction: state
+    jurisdiction_code: WI
+    publisher: "State of Wisconsin"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of Wisconsin", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: wv-facilities
+    name: "West Virginia state facility registry"
+    jurisdiction: state
+    jurisdiction_code: WV
+    publisher: "State of West Virginia"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "State of West Virginia", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "" }
+
+  - id: princeton-assisted-living
+    name: "Princeton assisted-living dataset (antonstengel/assisted-living-data)"
+    jurisdiction: national
+    jurisdiction_code: null
+    publisher: "Princeton University (Anton Stengel et al.)"
+    kind: dataset
+    institution_types_covered: [assisted_living]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution:
+      required: false
+      credit: ""
+      citation: "\"Assisted Living in the United States: an Open Dataset\" (arXiv 2212.14092) — courtesy citation."
+      license_text_ref: ""
+    outreach: { status: queued, agency: "Princeton University", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "No license; compiled from state public records." }
+
+  # ── Tier 3 — excluded (restrictive/conditional terms conflict with hashed derivation) ──
+  - id: tx-hhsc-facilities
+    name: "Texas HHSC facility registry"
+    jurisdiction: state
+    jurisdiction_code: TX
+    publisher: "Texas Health and Human Services Commission (HHSC)"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: conditional
+    tier: 3
+    default_enabled: false
+    attribution: { required: true, credit: "Credit + disclaimer per HHSC terms.", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "Texas HHSC", contact: "", last_contact_date: "", ask: "Written permission to redistribute a hashed derivative — no names/identities, hash + type bits only (§8.3).", terms_received: "", notes: "Conditional: noncommercial/nonprofit, UNALTERED, credit + disclaimer. Hashing = alteration. Pending written permission." }
+
+  - id: nc-dhsr-facilities
+    name: "North Carolina DHSR facility registry"
+    jurisdiction: state
+    jurisdiction_code: NC
+    publisher: "North Carolina Dept of Health and Human Services, Division of Health Service Regulation (DHSR)"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: conditional
+    tier: 3
+    default_enabled: false
+    attribution: { required: true, credit: "Credit per NC DHSR terms.", citation: "", license_text_ref: "" }
+    outreach: { status: queued, agency: "North Carolina DHSR", contact: "", last_contact_date: "", ask: "Written permission to redistribute a hashed derivative — no names/identities, hash + type bits only (§8.3).", terms_received: "", notes: "Conditional: noncommercial, UNALTERED. Pending written permission." }
+
+  - id: in-facilities
+    name: "Indiana state facility registry"
+    jurisdiction: state
+    jurisdiction_code: IN
+    publisher: "State of Indiana"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: excluded
+    tier: 3
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: not-required, agency: "", contact: "", last_contact_date: "", ask: "", terms_received: "", notes: "Restrictive: personal use only, no redistribution. Excluded; consumer assumes all risk." }
+
+  - id: ky-facilities
+    name: "Kentucky state facility registry"
+    jurisdiction: state
+    jurisdiction_code: KY
+    publisher: "Commonwealth of Kentucky"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: excluded
+    tier: 3
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: not-required, agency: "", contact: "", last_contact_date: "", ask: "", terms_received: "", notes: "Restrictive: fair use only. Excluded; consumer assumes all risk." }
+
+  - id: va-facilities
+    name: "Virginia state facility registry"
+    jurisdiction: state
+    jurisdiction_code: VA
+    publisher: "Commonwealth of Virginia"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: excluded
+    tier: 3
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: not-required, agency: "", contact: "", last_contact_date: "", ask: "", terms_received: "", notes: "Restrictive: fair use; written permission otherwise. Excluded; consumer assumes all risk." }
+
+  - id: mi-facilities
+    name: "Michigan state facility registry"
+    jurisdiction: state
+    jurisdiction_code: MI
+    publisher: "State of Michigan"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: excluded
+    tier: 3
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: not-required, agency: "", contact: "", last_contact_date: "", ask: "", terms_received: "", notes: "Restrictive: no commercial/resale without agreement. Excluded; consumer assumes all risk." }
+
+  - id: ak-facilities
+    name: "Alaska state facility registry"
+    jurisdiction: state
+    jurisdiction_code: AK
+    publisher: "State of Alaska"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital]
+    license_status: excluded
+    tier: 3
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: not-required, agency: "", contact: "", last_contact_date: "", ask: "", terms_received: "", notes: "Footer asserts copyright; republishing needs approval, unverified. Excluded; consumer assumes all risk." }
+
+  - id: ppi-facility-lists
+    name: "Prison Policy Initiative facility lists"
+    jurisdiction: national
+    jurisdiction_code: null
+    publisher: "Prison Policy Initiative"
+    kind: dataset
+    institution_types_covered: [correctional]
+    license_status: excluded
+    tier: 3
+    default_enabled: false
+    attribution: { required: false, credit: "", citation: "", license_text_ref: "" }
+    outreach: { status: not-required, agency: "", contact: "", last_contact_date: "", ask: "", terms_received: "", notes: "No stated reuse terms for the data. Excluded; consumer assumes all risk." }

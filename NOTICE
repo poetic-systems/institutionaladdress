@@ -1,0 +1,18 @@
+institutionaladdress — NOTICE
+=============================
+
+This module (github.com/poetic-systems/institutionaladdress) is licensed
+under Apache-2.0 (see LICENSE). The code is original work. The data table
+(data/institutions.bin) contains only hashed street+ZIP5 keys and
+institution-type bits — no facility names or other identifying data. The
+sources that contributed to this build, and their attribution requirements,
+are recorded below.
+
+Data sources that contributed to this build:
+
+- CMS Care Compare (nursing homes, hospitals, hospice) + Provider of Services (cms-care-compare-pos)
+  Citation: CMS Care Compare / Provider of Services; federal public domain, 17 U.S.C. §105 (courtesy).
+
+- Federal Bureau of Prisons facility locations (bop-locations)
+  Citation: Federal Bureau of Prisons facility locations; federal PD by rule (courtesy).
+
