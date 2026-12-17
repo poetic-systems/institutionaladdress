@@ -131,39 +131,41 @@ Rules:
 
 | Tier | Name | Contents | Default state |
 |---|---|---|---|
-| **Tier 1** | Default on | Clearly supportable: federal public domain + explicitly open states + attribution sources we can comply with | ON |
+| **Tier 1** | Default on | Verified redistribution terms: federal public domain + attribution sources we can comply with | ON |
 | **Tier 2** | Opt-in | "Public record" sources with no explicit redistribution grant | OFF until licensing confirmed |
 | **Tier 3** | Excluded | Restrictive/conditional terms that conflict with hashed derivation, plus already-excluded upstream sources | OFF; poetic-systems will not enable |
 
 ### 3.4 Full source assignment table
 
-These assignments are decided. (Terms quoted from each source's public license/terms page; reviewers may verify against the sources directly.)
+A source is assigned to Tier 1 (default ON) only when its redistribution terms have been verified against the source's own page; `sources.yaml` records the grounding `url`. Sources whose terms could not be verified are held at `public-record-unconfirmed` (Tier 2, OFF) with the evidence and the open question recorded — they are not asserted as licensed. Assignments are revisited as verification lands.
 
-#### Tier 1 — federal / public domain (no attribution required; citations are courtesy)
+#### Tier 1 — federal / public domain (verified; no attribution required, citations courtesy)
 
 | Source | Basis | Covers (our type codes) |
 |---|---|---|
-| HIFLD Prison Boundaries | US Gov Works / public access | `correctional` |
-| CMS Care Compare (nursing homes, hospitals, hospice) + Provider of Services (POS) | Federal PD by rule — 17 U.S.C. §105 | `nursing_home`, `hospital`, `hospice` |
-| NCES IPEDS | Federal PD by rule; cite U.S. Dept of Education, Institute of Education Sciences | `higher_education_campus` |
+| CMS Care Compare (nursing homes, hospitals, hospice, long-term care hospitals) + Provider of Services (POS) | Federal PD by rule — 17 U.S.C. §105 | `nursing_home`, `hospital`, `hospice`, `long_term_hospital` |
+| NCES IPEDS — Institutional Characteristics, Directory information (HD) | Federal PD; data.gov metadata lists CC0 1.0; cite U.S. Dept of Education, IES | `higher_education_campus` |
 | Federal Bureau of Prisons (BOP) locations | Federal PD by rule | `federal_correctional` |
 
-#### Tier 1 — open states (no attribution)
+#### Formerly "open states" — held unverified (Tier 2, OFF)
 
-| Source | Basis |
+An earlier draft listed these as Tier-1 "open" on terms that were not verified against the sources. Verification found the asserted bases wrong or unconfirmed, so they are held at `public-record-unconfirmed` until confirmed. `sources.yaml` outreach.notes records the evidence and the specific open question for each:
+
+| Source | What verification found |
 |---|---|
-| Colorado — CDPHE Health Facilities | "No restrictions and legal prerequisites" |
-| New York | OPEN-NY terms; free download/use |
-| Pennsylvania | Public Domain US Government (USGOV_WORKS) |
-| California — CDSS Community Care Licensing | Public domain per CDSS conditions-of-use |
-| New Jersey | State legal page; free copy/distribute |
+| HIFLD Prison Boundaries | Now served by a third-party mirror (hifld.publicenvirodata.org); no license stated in metadata/README. Original US-Gov-Works basis not confirmed at the current host. |
+| Colorado — CDPHE Health Facilities | Dataset labeled "Custom License"; CDPHE portal indicates CC BY 4.0 + State ToS. Not "no restrictions." |
+| New York — Health Facility General Information (OPEN-NY) | Real dataset identified (Socrata vn5v-hh5r); license field not yet confirmed. |
+| Pennsylvania | The USGOV_WORKS/PD grant belongs to "Licensed Personal Care Homes" (assisted living, DHS), not a nursing-home/hospital registry. |
+| California — CDSS Community Care Licensing | Catalog shows both "No restrictions on public use" and "Creative Commons Attribution"; CCL covers assisted living, not skilled nursing. |
+| New Jersey | Data split (Acute-Care Facilities + All_LTC); labeled "Custom License." "Free copy/distribute" not grounded. |
 
 #### Tier 1 — attribution-only (default ON with credit carried)
 
 | Source | Basis / required credit | Covers |
 |---|---|---|
-| Overture Maps Places | CDLA Permissive 2.0 (Meta, Microsoft, PinMeTo, Krick, RenderSEO, DAC, BrightQuery) + Foursquare Apache-2.0 notice + AllThePlaces CC0 | National. Overture categories map to our codes: `jail_or_prison`→`correctional`, `assisted_living_facility`→`assisted_living`, `retirement_home`→`senior_living`, `homeless_shelter`→`shelter`, `halfway_house`→`halfway_house` |
-| Utah (UGRC) | CC BY 4.0 — credit UGRC, note changes | State facilities |
+| Overture Maps Places | Multi-license per source: CDLA Permissive 2.0 (Meta, Microsoft, BrightQuery, PinMeTo, DAC, Uberall, Krick, Birdeye, RenderSEO, OpenTravel) + Foursquare Apache-2.0 (incl. its NOTICE) + AllThePlaces CC0. Provider list changes per release; authoritative at docs.overturemaps.org/attribution | National. Overture categories map to our codes: `jail_or_prison`→`correctional`, `assisted_living_facility`→`assisted_living`, `retirement_home`→`senior_living`, `homeless_shelter`→`shelter`, `halfway_house`→`halfway_house` |
+| Utah Licensed Health Care Facilities (UGRC SGID) | CC BY 4.0 — credit UGRC, license link, note changes, include UGRC disclaimer | Health facilities (`nursing_home`, `hospital`, `assisted_living`, `hospice`) — not correctional |
 | Tennessee | Credit originating agency (tn.gov) + URL; no implied endorsement; non-misleading presentation | State facilities — **deferred to a separate PR** (§12.1) |
 
 > **Resolved — Tennessee via separate PR.** b.well listed TN under "Conditional"; our read is its condition (credit + non-misleading) is compatible with hashed derivation. Rather than settle the tier here, TN's inclusion and tier assignment land in their own PR so the license question is resolved on its own. TN is not part of the initial default build.
@@ -211,6 +213,7 @@ A committed `sources.yaml` in the repo is the **canonical** record of what poeti
 | `jurisdiction` | enum | yes | `federal` \| `state` \| `national` \| `vendor` |
 | `jurisdiction_code` | string | state sources | Two-letter state code; null otherwise |
 | `publisher` | string | yes | Issuing agency/organization |
+| `url` | string | recommended | Canonical dataset/portal page grounding the name, terms, and attribution |
 | `kind` | enum | yes | `registry` \| `boundary` \| `dataset` \| `places` |
 | `institution_types_covered` | list | yes | Our type codes (§5.4) this source can produce |
 | `license_status` | enum | yes | `licensed` \| `attribution-only` \| `public-record-unconfirmed` \| `conditional` \| `excluded` (§3.2) |
@@ -234,18 +237,19 @@ A committed `sources.yaml` in the repo is the **canonical** record of what poeti
 schema_version: 1
 sources:
   - id: utah-ugrc-facilities
-    name: "Utah Department of Health — facility registry (via UGRC)"
+    name: "Utah Licensed Health Care Facilities (UGRC SGID)"
     jurisdiction: state
     jurisdiction_code: UT
-    publisher: "Utah Geospatial Resource Center / State Dept of Health"
+    publisher: "Utah Dept of Health & Human Services (DHHS) / Utah Geospatial Resource Center (UGRC)"
+    url: "https://opendata.gis.utah.gov/datasets/utah-licensed-health-care-facilities/about"
     kind: registry
-    institution_types_covered: [nursing_home, assisted_living, correctional]
+    institution_types_covered: [nursing_home, hospital, assisted_living, hospice]
     license_status: attribution-only
     tier: 1
     default_enabled: true
     attribution:
       required: true
-      credit: "Data courtesy of the Utah Geospatial Resource Center (UGRC), CC BY 4.0. Changes noted."
+      credit: "Data courtesy of the Utah Geospatial Resource Center (UGRC) SGID, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes noted."
       citation: ""
       license_text_ref: licenses/CC-BY-4.0.txt
     outreach:
@@ -255,7 +259,7 @@ sources:
       last_contact_date: ""
       ask: ""
       terms_received: ""
-      notes: "CC BY 4.0 — comply and credit; no ask needed."
+      notes: "CC BY 4.0 confirmed on dataset + UGRC policy; credit + license link + note changes + UGRC disclaimer."
 ```
 
 ### 4.4 Override / extend semantics (consumers)
@@ -506,12 +510,12 @@ For Function 2 inputs that are not ours (b.well mode, custom mode), provenance m
 
 | Source | Requirement carried in NOTICE |
 |---|---|
-| Overture Maps Places | Full CDLA Permissive 2.0 text (bundled) + per-attribution notices for Meta, Microsoft, PinMeTo, Krick, RenderSEO, DAC, BrightQuery + **Foursquare Apache-2.0 notice** + AllThePlaces CC0 statement |
-| Utah (UGRC) | CC BY 4.0 credit to UGRC + note of changes made |
+| Overture Maps Places | Full CDLA Permissive 2.0 text (bundled) + per-source notices (Meta, Microsoft, BrightQuery, PinMeTo, DAC, Uberall, Krick, Birdeye, RenderSEO, OpenTravel) + **Foursquare Apache-2.0 license + NOTICE (Copyright 2024 Foursquare Labs, Inc.)** + AllThePlaces CC0 statement. Provider list is per-release; carry the authoritative list from docs.overturemaps.org/attribution |
+| Utah Licensed Health Care Facilities (UGRC SGID) | CC BY 4.0 credit to UGRC + license link + note of changes + UGRC disclaimer (for data distributions) |
 | Tennessee | Credit originating agency (tn.gov) + URL; no implied endorsement; non-misleading presentation — **deferred, separate PR** (§3.4) |
 | NCES IPEDS | Citation: U.S. Dept of Education, Institute of Education Sciences (courtesy; PD by rule) |
 
-Federal PD sources (HIFLD, CMS Care Compare/POS, BOP) require no attribution; courtesy citations are included where available.
+Federal PD sources (CMS Care Compare/POS, BOP, IPEDS) require no attribution; courtesy citations are included where available.
 
 ---
 
@@ -519,9 +523,9 @@ Federal PD sources (HIFLD, CMS Care Compare/POS, BOP) require no attribution; co
 
 | Phase | Scope | Output / gate |
 |---|---|---|
-| **Phase 1** | Tier-1 federal + open states + Overture Maps | Produces the **default `institutions.bin`** shipped with the module |
+| **Phase 1** | Verified Tier-1: federal PD (CMS, BOP, IPEDS) + Overture Maps | Produces the **default `institutions.bin`** shipped with the module |
 | **Phase 2** | Attribution state: Utah (UGRC) | Added to default build once collector lands; credit carried automatically |
-| **Phase 3** | Tier-2 public-record states (AZ, FL, GA, IA, MA, MD, MN, MO, NV, OK, OR, SC, NE, LA, WI, WV) + Princeton dataset | Enabled as licensing is confirmed per §8.3; opt-in |
+| **Phase 3** | License verification: former "open states" held unverified (HIFLD, CO, NY, PA, CA, NJ) + Tier-2 public-record states (AZ, FL, GA, IA, MA, MD, MN, MO, NV, OK, OR, SC, NE, LA, WI, WV) + Princeton dataset | Enabled per-source as licensing is verified/confirmed (§8.3); opt-in |
 | **Phase 4** | Tier-3 conditional: Texas (HHSC), North Carolina (DHSR) | Pending written permission for hashed derivative (§8.3); not enabled until received |
 
 Each phase lands as a PR that updates `sources.yaml`, adds/updates collectors, regenerates the default `.bin` and `NOTICE`, and updates the README licensing summary. Tennessee is deferred to its own separate PR (§3.4), outside Phases 1–2.

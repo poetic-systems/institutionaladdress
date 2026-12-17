@@ -82,6 +82,7 @@ type Source struct {
 	Jurisdiction            Jurisdiction  `yaml:"jurisdiction"`
 	JurisdictionCode        string        `yaml:"jurisdiction_code"`
 	Publisher               string        `yaml:"publisher"`
+	URL                     string        `yaml:"url"` // canonical dataset/portal page grounding name + terms
 	Kind                    Kind          `yaml:"kind"`
 	InstitutionTypesCovered []string      `yaml:"institution_types_covered"`
 	LicenseStatus           LicenseStatus `yaml:"license_status"`

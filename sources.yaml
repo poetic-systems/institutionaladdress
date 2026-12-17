@@ -8,39 +8,23 @@
 # `default_enabled` reflects licensing, not collector implementation. Collectors
 # land phase by phase (§10); cmd/collect skips enabled sources whose collector is
 # not yet implemented, and NOTICE lists only sources that actually contributed.
+#
+# ACCURACY: a source is marked `licensed`/`attribution-only` (default ON) only when
+# its redistribution terms have been verified against the source's own page, and
+# `url` records where. Sources whose terms could not be verified are held at
+# `public-record-unconfirmed` (default OFF) with the evidence and the open question
+# in outreach.notes — they are NOT asserted as licensed. Tier-2/3 state assignments
+# below are preliminary and must be verified per-source before enabling.
 schema_version: 1
 
 sources:
-  # ── Tier 1 — federal / public domain (no attribution required; citations courtesy) ──
-  - id: hifld-prison-boundaries
-    name: "HIFLD Prison Boundaries"
-    jurisdiction: federal
-    jurisdiction_code: null
-    publisher: "DHS Homeland Infrastructure Foundation-Level Data (HIFLD)"
-    kind: boundary
-    institution_types_covered: [correctional]
-    license_status: licensed
-    tier: 1
-    default_enabled: true
-    attribution:
-      required: false
-      credit: ""
-      citation: "HIFLD Prison Boundaries, US Gov Works / public access (courtesy)."
-      license_text_ref: ""
-    outreach:
-      status: not-required
-      agency: ""
-      contact: ""
-      last_contact_date: ""
-      ask: ""
-      terms_received: ""
-      notes: "US Gov Works / public access; no ask needed."
-
+  # ── Tier 1 — federal / public domain (verified; citations courtesy) ────────────
   - id: cms-care-compare-pos
-    name: "CMS Care Compare (nursing homes, hospitals, hospice) + Provider of Services"
+    name: "CMS Care Compare (nursing homes, hospitals, hospice, long-term care hospitals) + Provider of Services"
     jurisdiction: federal
     jurisdiction_code: null
     publisher: "Centers for Medicare & Medicaid Services"
+    url: "https://data.cms.gov/provider-data/"
     kind: registry
     institution_types_covered: [nursing_home, hospital, hospice, long_term_hospital]
     license_status: licensed
@@ -58,13 +42,14 @@ sources:
       last_contact_date: ""
       ask: ""
       terms_received: ""
-      notes: "Federal PD by rule (17 U.S.C. §105); no ask needed."
+      notes: "Federal PD by rule (17 U.S.C. §105). Collector resolves current CSVs via the provider-data metastore (dataset ids 4pq5-n9py, xubh-q36u, yc9t-dgbk, azum-44iv)."
 
   - id: nces-ipeds
-    name: "NCES IPEDS"
+    name: "NCES IPEDS — Institutional Characteristics, Directory information (HD)"
     jurisdiction: federal
     jurisdiction_code: null
     publisher: "U.S. Dept of Education, Institute of Education Sciences (NCES)"
+    url: "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx"
     kind: dataset
     institution_types_covered: [higher_education_campus]
     license_status: licensed
@@ -82,13 +67,14 @@ sources:
       last_contact_date: ""
       ask: ""
       terms_received: ""
-      notes: "Federal PD by rule; cite IES as courtesy; no ask needed."
+      notes: "Federal PD; data.gov metadata lists CC0 1.0 (https://catalog.data.gov/dataset/ipeds-institutional-characteristics-directory-information-2023-24). Directory file HDyyyy carries name/address/city/state/zip. Cite IES as courtesy."
 
   - id: bop-locations
     name: "Federal Bureau of Prisons facility locations"
     jurisdiction: federal
     jurisdiction_code: null
     publisher: "Federal Bureau of Prisons (BOP), U.S. Dept of Justice"
+    url: "https://www.bop.gov/PublicInfo/execute/locations?output=json&todo=query"
     kind: registry
     institution_types_covered: [federal_correctional]
     license_status: licensed
@@ -106,135 +92,15 @@ sources:
       last_contact_date: ""
       ask: ""
       terms_received: ""
-      notes: "Federal PD by rule; no ask needed."
+      notes: "Federal PD by rule. Public locations JSON API; collector keeps locationtype=inst (detention facilities), excludes administrative offices."
 
-  # ── Tier 1 — open states (no attribution) ──────────────────────────────────────
-  - id: co-cdphe-health-facilities
-    name: "Colorado CDPHE Health Facilities"
-    jurisdiction: state
-    jurisdiction_code: CO
-    publisher: "Colorado Department of Public Health & Environment"
-    kind: registry
-    institution_types_covered: [nursing_home, hospital, assisted_living]
-    license_status: licensed
-    tier: 1
-    default_enabled: true
-    attribution:
-      required: false
-      credit: ""
-      citation: ""
-      license_text_ref: ""
-    outreach:
-      status: not-required
-      agency: ""
-      contact: ""
-      last_contact_date: ""
-      ask: ""
-      terms_received: ""
-      notes: "\"No restrictions and legal prerequisites\" per CO terms; no ask needed."
-
-  - id: ny-facilities
-    name: "New York state facility registry (OPEN-NY)"
-    jurisdiction: state
-    jurisdiction_code: NY
-    publisher: "State of New York"
-    kind: registry
-    institution_types_covered: [nursing_home, hospital]
-    license_status: licensed
-    tier: 1
-    default_enabled: true
-    attribution:
-      required: false
-      credit: ""
-      citation: ""
-      license_text_ref: ""
-    outreach:
-      status: not-required
-      agency: ""
-      contact: ""
-      last_contact_date: ""
-      ask: ""
-      terms_received: ""
-      notes: "OPEN-NY terms; free download/use; no ask needed."
-
-  - id: pa-facilities
-    name: "Pennsylvania state facility registry"
-    jurisdiction: state
-    jurisdiction_code: PA
-    publisher: "Commonwealth of Pennsylvania"
-    kind: registry
-    institution_types_covered: [nursing_home, hospital]
-    license_status: licensed
-    tier: 1
-    default_enabled: true
-    attribution:
-      required: false
-      credit: ""
-      citation: ""
-      license_text_ref: ""
-    outreach:
-      status: not-required
-      agency: ""
-      contact: ""
-      last_contact_date: ""
-      ask: ""
-      terms_received: ""
-      notes: "Public Domain US Government (USGOV_WORKS); no ask needed."
-
-  - id: ca-cdss-community-care-licensing
-    name: "California CDSS Community Care Licensing"
-    jurisdiction: state
-    jurisdiction_code: CA
-    publisher: "California Dept of Social Services, Community Care Licensing"
-    kind: registry
-    institution_types_covered: [assisted_living, nursing_home]
-    license_status: licensed
-    tier: 1
-    default_enabled: true
-    attribution:
-      required: false
-      credit: ""
-      citation: ""
-      license_text_ref: ""
-    outreach:
-      status: not-required
-      agency: ""
-      contact: ""
-      last_contact_date: ""
-      ask: ""
-      terms_received: ""
-      notes: "Public domain per CDSS conditions-of-use; no ask needed."
-
-  - id: nj-facilities
-    name: "New Jersey state facility registry"
-    jurisdiction: state
-    jurisdiction_code: NJ
-    publisher: "State of New Jersey"
-    kind: registry
-    institution_types_covered: [nursing_home, hospital]
-    license_status: licensed
-    tier: 1
-    default_enabled: true
-    attribution:
-      required: false
-      credit: ""
-      citation: ""
-      license_text_ref: ""
-    outreach:
-      status: not-required
-      agency: ""
-      contact: ""
-      last_contact_date: ""
-      ask: ""
-      terms_received: ""
-      notes: "State legal page; free copy/distribute; no ask needed."
-
-  # ── Tier 1 — attribution-only (default ON, credit carried automatically) ───────
+  # ── Tier 1 — attribution-only (verified; default ON, credit carried) ───────────
   - id: overture-maps-places
     name: "Overture Maps Places"
     jurisdiction: national
     jurisdiction_code: null
-    publisher: "Overture Maps Foundation (Meta, Microsoft, PinMeTo, Krick, RenderSEO, DAC, BrightQuery)"
+    publisher: "Overture Maps Foundation"
+    url: "https://docs.overturemaps.org/attribution/#places"
     kind: places
     institution_types_covered: [correctional, assisted_living, senior_living, shelter, halfway_house]
     license_status: attribution-only
@@ -242,7 +108,7 @@ sources:
     default_enabled: true
     attribution:
       required: true
-      credit: "Contains Overture Maps Places data under CDLA Permissive 2.0 (Meta, Microsoft, PinMeTo, Krick, RenderSEO, DAC, BrightQuery); includes Foursquare (Apache-2.0) and AllThePlaces (CC0) data."
+      credit: "Contains Overture Maps Places data (Overture Maps Foundation, overturemaps.org). Per-source licenses: CDLA Permissive 2.0 (Meta, Microsoft, BrightQuery, PinMeTo, DAC, Uberall, Krick, Birdeye, RenderSEO, OpenTravel); Apache-2.0 (Foursquare — Copyright 2024 Foursquare Labs, Inc. All rights reserved., see https://opensource.foursquare.com/places-notice-txt/); CC0 1.0 (AllThePlaces). Provider list changes per release; authoritative list at docs.overturemaps.org/attribution."
       citation: ""
       license_text_ref: licenses/CDLA-Permissive-2.0.txt
     outreach:
@@ -252,21 +118,22 @@ sources:
       last_contact_date: ""
       ask: ""
       terms_received: ""
-      notes: "CDLA Permissive 2.0 — comply and credit; no ask needed."
+      notes: "Multi-license per source. CDLA-Permissive-2.0 §2.1 requires the license text with shared Data (bundled); §3.1 imposes nothing on Results. Foursquare Apache-2.0 requires the license + its NOTICE + change notice. Verify per-source license at collection time."
 
   - id: utah-ugrc-facilities
-    name: "Utah Department of Health — facility registry (via UGRC)"
+    name: "Utah Licensed Health Care Facilities (UGRC SGID)"
     jurisdiction: state
     jurisdiction_code: UT
-    publisher: "Utah Geospatial Resource Center / State Dept of Health"
+    publisher: "Utah Dept of Health & Human Services (DHHS) / Utah Geospatial Resource Center (UGRC)"
+    url: "https://opendata.gis.utah.gov/datasets/utah-licensed-health-care-facilities/about"
     kind: registry
-    institution_types_covered: [nursing_home, assisted_living, correctional]
+    institution_types_covered: [nursing_home, hospital, assisted_living, hospice]
     license_status: attribution-only
     tier: 1
     default_enabled: true
     attribution:
       required: true
-      credit: "Data courtesy of the Utah Geospatial Resource Center (UGRC), CC BY 4.0. Changes noted."
+      credit: "Data courtesy of the Utah Geospatial Resource Center (UGRC) SGID, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes noted."
       citation: ""
       license_text_ref: licenses/CC-BY-4.0.txt
     outreach:
@@ -276,13 +143,14 @@ sources:
       last_contact_date: ""
       ask: ""
       terms_received: ""
-      notes: "CC BY 4.0 — comply and credit; no ask needed."
+      notes: "CC BY 4.0 confirmed on dataset + UGRC policy (https://ugrc.utah.gov/documentation/policy/license). UGRC requires credit + license link + note of changes + its disclaimer for data distributions. Health facilities (assisted living, hospice, hospitals, etc.) — NOT correctional. FeatureServer: https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/LicensedHealthCareFacilities/FeatureServer/0"
 
   - id: tennessee-facilities
     name: "Tennessee state facility registry"
     jurisdiction: state
     jurisdiction_code: TN
     publisher: "State of Tennessee (tn.gov)"
+    url: ""
     kind: registry
     institution_types_covered: [nursing_home, hospital]
     license_status: attribution-only
@@ -300,11 +168,166 @@ sources:
       last_contact_date: ""
       ask: "Confirm credit + non-misleading presentation satisfies redistribution for a hashed derivative."
       terms_received: ""
-      notes: "DEFERRED to a separate PR (§12.1). b.well listed TN under Conditional; our read is credit + non-misleading is compatible with hashed derivation. Tier/inclusion settled in that PR — not part of the initial default build."
+      notes: "DEFERRED to a separate PR (§12.1). Specific dataset + terms not yet verified. Tier/inclusion settled in that PR — not part of the initial default build."
+
+  # ── Tier 2 — license UNVERIFIED (held OFF; formerly asserted Tier-1) ──────────
+  # These were previously listed as Tier-1 "open" but their terms could not be
+  # verified against the source, or the asserted basis was wrong. Each records the
+  # real dataset, where it lives, what was found, and what must be confirmed before
+  # enabling. Do NOT treat these as licensed until outreach.terms_received is set.
+  - id: hifld-prison-boundaries
+    name: "HIFLD Prison Boundaries"
+    jurisdiction: federal
+    jurisdiction_code: null
+    publisher: "DHS HIFLD (original); now mirrored by Public Environmental Data Partners / HIFLD Next"
+    url: "https://hifld.publicenvirodata.org/collections/hifld/datasets/prison-boundaries-1"
+    kind: boundary
+    institution_types_covered: [correctional]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution:
+      required: false
+      credit: ""
+      citation: ""
+      license_text_ref: ""
+    outreach:
+      status: queued
+      agency: "DHS HIFLD / Public Environmental Data Partners"
+      contact: ""
+      last_contact_date: ""
+      ask: "Confirm redistribution license for a hashed derivative at the current host."
+      terms_received: ""
+      notes: "UNVERIFIED. Dataset now served by a third-party mirror (hifld.publicenvirodata.org); neither its metadata nor README states a license. Original HIFLD was US Gov Works, but that is not confirmed at the current location. Confirm terms (or locate the authoritative DHS source) before enabling."
+
+  - id: co-cdphe-health-facilities
+    name: "CDPHE Health Facilities"
+    jurisdiction: state
+    jurisdiction_code: CO
+    publisher: "Colorado Department of Public Health & Environment"
+    url: "https://geodata.colorado.gov/datasets/CDPHE::cdphe-health-facilities/about"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital, assisted_living]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution:
+      required: false
+      credit: ""
+      citation: ""
+      license_text_ref: ""
+    outreach:
+      status: queued
+      agency: "Colorado CDPHE"
+      contact: ""
+      last_contact_date: ""
+      ask: "Confirm the dataset's specific license (portal indicates CC BY 4.0; dataset labeled 'Custom License')."
+      terms_received: ""
+      notes: "UNVERIFIED / prior basis wrong. Earlier claim of 'no restrictions' is not supported: the dataset is labeled 'Custom License' and the portal says to review per-dataset terms. CDPHE open-data portal footer indicates CC BY 4.0 + State of Colorado ToS (https://data-cdphe.opendata.arcgis.com/). If CC BY 4.0 is confirmed, reclassify attribution-only. FeatureServer: https://services3.arcgis.com/66aUo8zsujfVXRIT/arcgis/rest/services/CDPHE_Health_Facilities/FeatureServer/0"
+
+  - id: ny-facilities
+    name: "Health Facility General Information (OPEN-NY)"
+    jurisdiction: state
+    jurisdiction_code: NY
+    publisher: "New York State Department of Health / Open Data NY"
+    url: "https://data.ny.gov/dataset/Health-Facility-General-Information/vn5v-hh5r"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital, assisted_living, hospice]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution:
+      required: false
+      credit: ""
+      citation: ""
+      license_text_ref: ""
+    outreach:
+      status: queued
+      agency: "New York State DOH / Open Data NY"
+      contact: ""
+      last_contact_date: ""
+      ask: "Confirm the dataset license / OPEN-NY terms for a hashed derivative."
+      terms_received: ""
+      notes: "UNVERIFIED. Real dataset identified: Health Facility General Information (Socrata vn5v-hh5r), Article 28/36/40/7 facilities incl. hospitals, Residential Health Care Facility-SNF (nursing homes), Adult Home, Hospice. License field not yet confirmed (OPEN-NY generally open). Confirm before enabling."
+
+  - id: pa-facilities
+    name: "Pennsylvania health facility registries (multiple; see notes)"
+    jurisdiction: state
+    jurisdiction_code: PA
+    publisher: "Commonwealth of Pennsylvania (DOH / DHS)"
+    url: "https://data.pa.gov/Services-Near-You/Licensed-Personal-Care-Homes-Current-Statewide-Hum/pqf4-d4xn"
+    kind: registry
+    institution_types_covered: [assisted_living]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution:
+      required: false
+      credit: ""
+      citation: ""
+      license_text_ref: ""
+    outreach:
+      status: queued
+      agency: "Pennsylvania DOH / DHS"
+      contact: ""
+      last_contact_date: ""
+      ask: "Confirm which PA registry is intended and its license for a hashed derivative."
+      terms_received: ""
+      notes: "UNVERIFIED / prior basis conflated datasets. The 'Public Domain U.S. Government' (USGOV_WORKS) license belongs to 'Licensed Personal Care Homes' (DHS, Socrata pqf4-d4xn) = assisted living, NOT a nursing-home/hospital registry. Nursing-home/hospital data lives in DOH annual reports / the sais.health.pa.gov locator with no clear PD grant. types_covered narrowed to assisted_living pending a decision on which registry to use."
+
+  - id: ca-cdss-community-care-licensing
+    name: "California CDSS Community Care Licensing Facilities"
+    jurisdiction: state
+    jurisdiction_code: CA
+    publisher: "California Dept of Social Services, Community Care Licensing Division"
+    url: "https://data.ca.gov/dataset/community-care-licensing-facilities"
+    kind: registry
+    institution_types_covered: [assisted_living]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution:
+      required: false
+      credit: ""
+      citation: ""
+      license_text_ref: ""
+    outreach:
+      status: queued
+      agency: "California CDSS CCLD"
+      contact: ""
+      last_contact_date: ""
+      ask: "Resolve license (catalog shows both 'No restrictions on public use' and 'Creative Commons Attribution') and confirm scope."
+      terms_received: ""
+      notes: "UNVERIFIED / conflicting license. data.ca.gov entries show 'Rights: No restrictions on public use' but several also 'License: Creative Commons Attribution'. CCL licenses residential/assisted-living (RCFE, adult residential, foster family), NOT skilled nursing (CDPH) — so nursing_home removed from types. FeatureServer: https://services.arcgis.com/XLPEppdz2H9dOiqp/arcgis/rest/services/CDSS_CCL_Facilities/FeatureServer/0"
+
+  - id: nj-facilities
+    name: "New Jersey licensed health facilities (Acute-Care Facilities + All_LTC)"
+    jurisdiction: state
+    jurisdiction_code: NJ
+    publisher: "New Jersey Department of Health / NJOIT"
+    url: "https://data.nj.gov/w/mrzk-zrvp/default"
+    kind: registry
+    institution_types_covered: [nursing_home, hospital, assisted_living, hospice]
+    license_status: public-record-unconfirmed
+    tier: 2
+    default_enabled: false
+    attribution:
+      required: false
+      credit: ""
+      citation: ""
+      license_text_ref: ""
+    outreach:
+      status: queued
+      agency: "New Jersey DOH / NJOIT"
+      contact: ""
+      last_contact_date: ""
+      ask: "Confirm license for a hashed derivative (datasets labeled 'Custom License')."
+      terms_received: ""
+      notes: "UNVERIFIED. Data is split: 'Acute-Care Facilities' (data.nj.gov Socrata mrzk-zrvp: hospitals, hospice, psychiatric, ambulatory) and 'All_LTC' (healthapps.nj.gov/facilities/documents/All_LTC.xlsx: nursing homes, assisted living). NJGIN ArcGIS LTC layer labeled 'Custom License'. Prior 'free copy/distribute' claim not grounded. Confirm before enabling."
 
   # ── Tier 2 — opt-in (public record, no explicit redistribution grant) ──────────
   # Default OFF. Enabled only when the building org confirms redistribution rights
-  # for derived/hashed forms (§8.3). Coverage refined as each collector lands.
+  # for derived/hashed forms (§8.3). Assignments preliminary; verify per-source.
   - id: az-facilities
     name: "Arizona state facility registry"
     jurisdiction: state
@@ -531,6 +554,7 @@ sources:
     outreach: { status: queued, agency: "Princeton University", contact: "", last_contact_date: "", ask: "Confirm redistribution rights for derived/hashed forms (§8.3).", terms_received: "", notes: "No license; compiled from state public records." }
 
   # ── Tier 3 — excluded (restrictive/conditional terms conflict with hashed derivation) ──
+  # Assignments preliminary; verify per-source before relying on them.
   - id: tx-hhsc-facilities
     name: "Texas HHSC facility registry"
     jurisdiction: state

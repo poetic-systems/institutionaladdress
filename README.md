@@ -56,7 +56,7 @@ go run ./cmd/notice  -in institutions.ndjson -out NOTICE
 
 Every source is a record in [`sources.yaml`](sources.yaml) carrying a `license_status`
 and an outreach-tracker state. The default build (`data/institutions.bin`) includes only
-**Tier-1** sources — federal public domain, explicitly open states, and attribution-only
+**Tier-1** sources — federal public domain and attribution-only
 sources whose credit the build carries automatically. **Tier-2** (public-record,
 unconfirmed) and **Tier-3** (conditional/excluded) sources are off by default and enabled
 per-source as licensing lands. See [docs/SPEC.md](docs/SPEC.md) §3.

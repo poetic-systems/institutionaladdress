@@ -10,7 +10,7 @@ are recorded below.
 
 Data sources that contributed to this build:
 
-- CMS Care Compare (nursing homes, hospitals, hospice) + Provider of Services (cms-care-compare-pos)
+- CMS Care Compare (nursing homes, hospitals, hospice, long-term care hospitals) + Provider of Services (cms-care-compare-pos)
   Citation: CMS Care Compare / Provider of Services; federal public domain, 17 U.S.C. §105 (courtesy).
 
 - Federal Bureau of Prisons facility locations (bop-locations)

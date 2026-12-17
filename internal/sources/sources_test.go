@@ -33,12 +33,12 @@ func TestLoadCanonical(t *testing.T) {
 	}
 
 	// A few known Tier-1 sources must be enabled; Tier-2/3 must not.
-	for _, id := range []string{"cms-care-compare-pos", "hifld-prison-boundaries", "overture-maps-places", "utah-ugrc-facilities"} {
+	for _, id := range []string{"cms-care-compare-pos", "nces-ipeds", "bop-locations", "overture-maps-places", "utah-ugrc-facilities"} {
 		if !byID[id].Enabled() {
 			t.Errorf("expected %q enabled", id)
 		}
 	}
-	for _, id := range []string{"tx-hhsc-facilities", "az-facilities", "in-facilities", "ppi-facility-lists"} {
+	for _, id := range []string{"tx-hhsc-facilities", "az-facilities", "in-facilities", "ppi-facility-lists", "hifld-prison-boundaries", "co-cdphe-health-facilities"} {
 		if byID[id].Enabled() {
 			t.Errorf("expected %q disabled", id)
 		}
