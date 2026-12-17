@@ -22,14 +22,9 @@ Patient-matching rules lean heavily on address agreement. Institutional addresse
 - A committed default `institutions.bin` built from **Tier-1 sources only**, plus a generated `NOTICE` (§9, §11). The module works out of the box: `go get` → `Lookup`.
 - Two pipeline functions — collect and build (§2) — plus the canonical source registry `sources.yaml` (§4).
 
-### 1.3 White-room provenance (hard constraint)
+### 1.3 Provenance & dependencies
 
-This is a **white-room rebuild**. It is NOT derived from b.well Connected Health's registry (`icanbwell/cms-hte-patient-matching`) — not its code, not its schema, not its licensing decisions. Specifically:
-
-- We build our own collectors over public sources (§2.3).
-- We emit our own FHIR extension URLs and code systems (§5), never b.well's `...icanbwell.com/fhir/` namespace.
-- We make our own per-source license determinations, recorded in our own `sources.yaml` (§4).
-- b.well's NDJSON file is supported **only** as an optional input a consumer may supply at their own risk, read through a small compatibility adapter inside Function 2 (§2.2, §5.5).
+Collectors are written in Go from each source's public documentation and APIs (§2.3). Address normalization is provided by the pinned `go-projectusat` dependency (§6.3), not reimplemented here. Data is drawn from the public sources recorded in `sources.yaml` (§4). We emit our own FHIR extension URLs and code systems (§5) and make our own per-source license determinations (§4). b.well's NDJSON file is supported **only** as an optional input a consumer may supply at their own risk, read through a small compatibility adapter inside Function 2 (§2.2, §5.5).
 
 ### 1.4 Policy decision — type only, no policy labels
 
@@ -37,7 +32,7 @@ This resolves the open question from `patientmatchingorg-3m4p1#9`:
 
 > The module returns **institution type only**. It does NOT inherit b.well's `block_household_rules` / `review` policy labels. The consumer maps type → their own policy.
 
-Rationale: we ship factual type data, not policy judgments. This keeps the project white-room and keeps policy decisions with the party that owns the matching rules.
+Rationale: we ship factual type data, not policy judgments. This keeps policy decisions with the party that owns the matching rules.
 
 ### 1.5 Out of scope
 
@@ -59,7 +54,7 @@ The pipeline has exactly two functions. **All license gating lives in Function 1
 ┌────────────────────────────────────────────────────────────┐
 │  FUNCTION 1 — collect → NDJSON                             │
 │                                                            │
-│  Clean-room Go collectors, one per source.                  │
+│  Go collectors, one per source.                             │
 │  Applies license gating per sources.yaml:                   │
 │    default ON  = licensed + attribution-only                │
 │    default OFF = public-record-unconfirmed, conditional,    │
@@ -88,7 +83,7 @@ The pipeline has exactly two functions. **All license gating lives in Function 1
 
 ### 2.1 Function 1 — collect → NDJSON
 
-- Clean-room Go collectors fetch public sources (federal APIs, state portals/downloads, Overture Maps).
+- Go collectors fetch public sources (federal APIs, state portals/downloads, Overture Maps).
 - Each collector is gated by its source record in `sources.yaml` (§4): a source is collected only if its effective enablement is true under the gating rules of §3.2.
 - Output: FHIR R4 `Organization` NDJSON (one resource per line) in our namespace (§5), carrying institution-type extensions and provenance/attribution extensions.
 - Default behavior = Tier-1 sources only. Opt-in sources are added as licenses land (§8, §10).
@@ -105,7 +100,7 @@ The pipeline has exactly two functions. **All license gating lives in Function 1
 
 ### 2.3 Collector provenance rule
 
-Collectors are clean-room Go, written from each source's public documentation/APIs. They are *informed by* b.well's approach — which sources exist, which endpoints are used — but they do **not** copy b.well's Python code. (b.well's collectors are Python; this module is Go.) No b.well source file, schema, or license determination may be imported, translated, or adapted into Function 1 or the canonical `sources.yaml`.
+Collectors are written in Go from each source's public documentation and APIs. Each collector reads its source's live endpoint or published download and maps the returned fields to our schema (§5).
 
 ---
 

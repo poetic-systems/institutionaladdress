@@ -1,11 +1,10 @@
-// Package collectors holds clean-room Go collectors, one per data source. Each
+// Package collectors holds Go collectors, one per data source. Each
 // fetches a public source and emits Institution records; Function 1 (cmd/collect)
 // applies license gating from sources.yaml and serializes them to FHIR
 // Organization NDJSON in the poetic-systems namespace.
 //
 // Provenance rule (§2.3): collectors are written from each source's public
-// docs/APIs. They are informed by which sources and endpoints exist, but no code
-// or data is copied from any other implementation.
+// docs/APIs.
 package collectors
 
 import "slices"

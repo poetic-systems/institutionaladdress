@@ -11,9 +11,9 @@ import (
 )
 
 // cmsCollector fetches CMS Care Compare / Provider of Services facility registries
-// and emits nursing_home, hospital, and hospice institutions. Source: the
-// data.cms.gov provider-data catalog (federal public domain, 17 U.S.C. §105).
-// Clean-room: written from CMS's public DKAN metastore + CSV distributions.
+// and emits nursing_home, hospital, hospice, and long_term_hospital institutions.
+// Source: the data.cms.gov provider-data catalog (federal public domain,
+// 17 U.S.C. §105), written from CMS's public DKAN metastore + CSV distributions.
 //
 // Each dataset is resolved at runtime: the stable provider-data dataset id gives a
 // metastore item whose current distribution downloadURL is fetched, so monthly

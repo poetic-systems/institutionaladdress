@@ -1,4 +1,4 @@
-// Command collect is Function 1: it runs the clean-room collectors for every
+// Command collect is Function 1: it runs the collectors for every
 // license-enabled source (per sources.yaml) and writes FHIR Organization NDJSON in
 // the poetic-systems namespace. All license gating lives here (§2.1); Function 2
 // (cmd/build) is license-blind.

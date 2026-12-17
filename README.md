@@ -38,7 +38,7 @@ household rules, flag for review) is yours, derived from `Match.Types`. See
 
 The pipeline is two decoupled functions:
 
-- **Function 1 — collect:** clean-room Go collectors fetch public sources, apply license
+- **Function 1 — collect:** Go collectors fetch public sources, apply license
   gating from [`sources.yaml`](sources.yaml), and emit FHIR `Organization` NDJSON in the
   poetic-systems namespace. All licensing gating lives here.
 - **Function 2 — build:** a **license-blind** hash-table builder turns any compatible
@@ -70,17 +70,11 @@ Attribution is carried in the generated [`NOTICE`](NOTICE) and in the NDJSON pro
 never hand-maintained. `NOTICE` lists only sources that actually contributed to the build.
 Re-run `cmd/notice` whenever the built NDJSON or `sources.yaml` changes.
 
-## White-room provenance
-
-This module is a **white-room** build: it is not derived from any other registry's code,
-data, or licensing decisions. Collectors are written from each source's public
-docs/APIs. See [docs/SPEC.md](docs/SPEC.md) §1.3.
-
 ## Layout
 
 - `docs/SPEC.md` — the full specification (the build contract).
 - `sources.yaml` — canonical source registry + licensing/outreach tracker.
-- `collectors/` — clean-room Go collectors (one per source).
+- `collectors/` — Go collectors (one per source).
 - `cmd/collect`, `cmd/build`, `cmd/notice`, `cmd/gen_vectors` — the tools.
 - `data/institutions.bin` — the default Tier-1 table (embedded by the library).
 - `testdata/normalization-vectors.json` — cross-language key-construction vectors.

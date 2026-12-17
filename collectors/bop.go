@@ -10,8 +10,7 @@ import (
 
 // bopCollector fetches Federal Bureau of Prisons facility locations and emits
 // federal_correctional institutions. Source: bop.gov public locations API (federal
-// public domain, 17 U.S.C. §105). Clean-room: written from BOP's public JSON
-// response shape.
+// public domain, 17 U.S.C. §105), written from BOP's public JSON response shape.
 const bopLocationsURL = "https://www.bop.gov/PublicInfo/execute/locations?output=json&todo=query"
 
 func init() { Register(bopCollector{}) }
